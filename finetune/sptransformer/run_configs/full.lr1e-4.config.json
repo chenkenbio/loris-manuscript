@@ -1,0 +1,44 @@
+{
+  "init_ckpt": "/home/kenchen/Documents/cisplice/cisplice/analysis/sptransformer_ft/init/sptransformer.full.init.pt",
+  "bed": "/home/kenchen/Documents/cisplice/cisplice/data/spliceai-data/hg38/gencode_v50_lncrna_dataset.GRCh38.bed.gz",
+  "genome_h5": "/tmp/kenchen-17504461/genome.fa.h5",
+  "window": 1000,
+  "flank": 4000,
+  "num_val_genes": 1000,
+  "split_seed": 0,
+  "model": "vanilla",
+  "model_class": "loris_core.models.sptransformer.SpliceTransformerForSpliceSite",
+  "num_params": 17076388,
+  "num_trainable": 17076388,
+  "flanking": 4000,
+  "optimizer": "adamw",
+  "schedule": "cosine",
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "effective_batch": 64,
+  "micro_batch": 8,
+  "grad_accum": 8,
+  "max_epochs": 15,
+  "max_steps": null,
+  "patience": 4,
+  "min_delta": 0.0,
+  "seed": 0,
+  "amp": false,
+  "amp_dtype": "float16",
+  "objective": "auprc",
+  "val_names": [
+    "lncrna",
+    "mrna"
+  ],
+  "select_per_arm": true,
+  "patience_on": "lncrna",
+  "samples_per_epoch": 64000,
+  "val_bed": [
+    "/home/kenchen/Documents/cisplice/cisplice/data/spliceai-data/hg38/gencode_v50_lncrna_dataset.GRCh38.bed.gz",
+    "/home/kenchen/Documents/cisplice/cisplice/data/spliceai-data/hg38/gtex_primary_dataset.GRCh38.bed.gz"
+  ],
+  "val_genome_h5": [
+    "/tmp/kenchen-17504461/genome.fa.h5",
+    "/tmp/kenchen-17504461/genome.fa.h5"
+  ]
+}

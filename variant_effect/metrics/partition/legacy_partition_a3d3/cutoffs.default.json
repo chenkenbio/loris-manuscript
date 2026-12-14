@@ -1,0 +1,12 @@
+{
+  "a_ex": 3,
+  "a_in": 20,
+  "d_ex": 3,
+  "d_in": 6,
+  "mode": "maxentscan",
+  "provenance": {
+    "source": "MaxEntScan motif windows (Yeo & Burge 2004)",
+    "definition": "5'SS 9-mer = 3 exonic + 6 intronic; 3'SS 23-mer = 20 intronic + 3 exonic",
+    "note": "Fixed motif spans, not effect-calibrated. Default mode. LEGACY COPY: a_ex / d_ex = 3 (the cut-offs before the 2026-10-30 fix), for the fig2_mfass_vexseq_mapsy base sets only."
+  }
+}

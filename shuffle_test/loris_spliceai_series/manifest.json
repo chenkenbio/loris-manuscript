@@ -1,0 +1,921 @@
+{
+  "release": "csp001-spliceai-pangolin-ft",
+  "description": "Frozen csp001 SpliceAI/Pangolin fine-tune stack (lncRNA + mRNA + base arms) plus the in-house from-scratch SpliceAI mRNA base (mrna-base arm), one shared SpliceAI architecture.",
+  "created_from": "analysis/spliceai-pangolin_FT",
+  "mrna_base_from": "dev/cisplice-bases/runs",
+  "n_models": 56,
+  "channel_order": {
+    "0": "none",
+    "1": "donor",
+    "2": "acceptor"
+  },
+  "note": "Loader rebuilds the FROZEN model/spliceai.py from each entry's ckpt config and ignores the stored model_class. Weights are git-ignored; see weights/README.md to re-fetch. bn_eps travels per-checkpoint (1e-3 for the SpliceAI family incl. mrna-base, 1e-5 for Pangolin). mrna-base = cisplice-bases repro2 (from-scratch SpliceAI-10k on the verified original recipe), selector mrna (best mRNA-val epoch); its copies drop the training-only bn_momentum config key.",
+  "models": {
+    "spliceai.base.m1": {
+      "rel_path": "weights/init/spliceai_m1.init.pt",
+      "sha256": "698b6f5fda4fe894f814eaa592abe64a315a87235121ea12dab0baa96d3febdf",
+      "family": "spliceai",
+      "arm": "base",
+      "member": "m1",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/home/kenchen/Documents/from_github/SpliceAI/spliceai/models/spliceai1.h5",
+      "faithful_baseline": true
+    },
+    "spliceai.base.m2": {
+      "rel_path": "weights/init/spliceai_m2.init.pt",
+      "sha256": "a9baafd7a1b5f9f72eddcee26eb9ab3a56898bfb378b650543fc893ad7f6a72f",
+      "family": "spliceai",
+      "arm": "base",
+      "member": "m2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/home/kenchen/Documents/from_github/SpliceAI/spliceai/models/spliceai2.h5",
+      "faithful_baseline": true
+    },
+    "spliceai.base.m3": {
+      "rel_path": "weights/init/spliceai_m3.init.pt",
+      "sha256": "f2b20d0dfed6563209943f5b2316ad1b7691a0de62f89b9852978023012e3ead",
+      "family": "spliceai",
+      "arm": "base",
+      "member": "m3",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/home/kenchen/Documents/from_github/SpliceAI/spliceai/models/spliceai3.h5",
+      "faithful_baseline": true
+    },
+    "spliceai.base.m4": {
+      "rel_path": "weights/init/spliceai_m4.init.pt",
+      "sha256": "aa560e43840a3c8827c30b29d74889c8fc894906ddeaf5a62b1a119cc40f4d67",
+      "family": "spliceai",
+      "arm": "base",
+      "member": "m4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/home/kenchen/Documents/from_github/SpliceAI/spliceai/models/spliceai4.h5",
+      "faithful_baseline": true
+    },
+    "spliceai.base.m5": {
+      "rel_path": "weights/init/spliceai_m5.init.pt",
+      "sha256": "c64a71dc0e101e18c4d2796caba0de52aee205a124830628c196f63629846e2e",
+      "family": "spliceai",
+      "arm": "base",
+      "member": "m5",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/home/kenchen/Documents/from_github/SpliceAI/spliceai/models/spliceai5.h5",
+      "faithful_baseline": true
+    },
+    "pangolin.base.r1t0": {
+      "rel_path": "weights/init/pangolin_r1_t0.init.pt",
+      "sha256": "86ce09c540b2e82c0f8ea2b8115387738016f04be9d4d075e0cfb0e85d5a2efc",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r1t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.1.0.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r1t2": {
+      "rel_path": "weights/init/pangolin_r1_t2.init.pt",
+      "sha256": "4a14c8501e40d1d9fe2edba8ae9423574ea38c6878ef84b492dc7714c018ea4e",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r1t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.1.2.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r1t4": {
+      "rel_path": "weights/init/pangolin_r1_t4.init.pt",
+      "sha256": "844221d4554dc4d8741d76ed1c75c56a37338cfd1227488df213713d63b70964",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r1t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.1.4.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r1t6": {
+      "rel_path": "weights/init/pangolin_r1_t6.init.pt",
+      "sha256": "0bd470746323734f0fa7df9716e1af074b37a3cb42c9f29adc970531e94b0252",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r1t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.1.6.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r2t0": {
+      "rel_path": "weights/init/pangolin_r2_t0.init.pt",
+      "sha256": "7ef523b3e8950663f21862837bd39b450cece5b19b2260885cfb926ff466f293",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r2t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.2.0.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r2t2": {
+      "rel_path": "weights/init/pangolin_r2_t2.init.pt",
+      "sha256": "0a384425e80f40b5c652a7c6cb675aa6c0bdca06cee5343964a723cf87af2ec4",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r2t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.2.2.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r2t4": {
+      "rel_path": "weights/init/pangolin_r2_t4.init.pt",
+      "sha256": "8259fa6bc5badf39a0d453c09a1efe12196d76027ec3247b210289272fbade09",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r2t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.2.4.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r2t6": {
+      "rel_path": "weights/init/pangolin_r2_t6.init.pt",
+      "sha256": "669056c3e927423fd3cb0935a5c2c9e93d63a21f9f361530fb5e12f3115c3f25",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r2t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.2.6.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r3t0": {
+      "rel_path": "weights/init/pangolin_r3_t0.init.pt",
+      "sha256": "954c2416f5ca033b9d1bb27ec879121161ce1190ba49327460151211cefb10df",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r3t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.3.0.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r3t2": {
+      "rel_path": "weights/init/pangolin_r3_t2.init.pt",
+      "sha256": "3d014a69367fd3ff76e8a3e5dcfd3c6fa20b296e6b12f14e523e08c2ac88330c",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r3t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.3.2.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r3t4": {
+      "rel_path": "weights/init/pangolin_r3_t4.init.pt",
+      "sha256": "18d46d92494f6ffe784d44fea52131a18b418b4e534d824d03a321862bef63d6",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r3t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.3.4.3.v2",
+      "faithful_baseline": false
+    },
+    "pangolin.base.r3t6": {
+      "rel_path": "weights/init/pangolin_r3_t6.init.pt",
+      "sha256": "a34e29a805872341d3afc5f3fe907eb92908754c1177fa70daf8e56f60fde4dd",
+      "family": "pangolin",
+      "arm": "base",
+      "member": "r3t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/related-works/Pangolin/pangolin/models/final.3.6.3.v2",
+      "faithful_baseline": false
+    },
+    "spliceai.lncrna.m1": {
+      "rel_path": "weights/spliceai/lncrna/m1/best.pt",
+      "sha256": "f2c9793a617e151973efa0e1ca6a89a051b1cacadf761591b4ad99475a3874e5",
+      "family": "spliceai",
+      "arm": "lncrna",
+      "member": "m1",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/lncrna/m1/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.lncrna.m2": {
+      "rel_path": "weights/spliceai/lncrna/m2/best.pt",
+      "sha256": "2fc3db4d46b800ec41c10e2a83641a7387dfca63b68be1151e25751ba1614307",
+      "family": "spliceai",
+      "arm": "lncrna",
+      "member": "m2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/lncrna/m2/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.lncrna.m3": {
+      "rel_path": "weights/spliceai/lncrna/m3/best.pt",
+      "sha256": "ef34fb455590810d9152ddcece21aed0dadd64c1086b7becbd4978a3617e1b03",
+      "family": "spliceai",
+      "arm": "lncrna",
+      "member": "m3",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/lncrna/m3/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.lncrna.m4": {
+      "rel_path": "weights/spliceai/lncrna/m4/best.pt",
+      "sha256": "53bf98741dc28f19663b6541ccbdaf6bee7dbba4217196f7071b57a4f142c9b3",
+      "family": "spliceai",
+      "arm": "lncrna",
+      "member": "m4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/lncrna/m4/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.lncrna.m5": {
+      "rel_path": "weights/spliceai/lncrna/m5/best.pt",
+      "sha256": "006b4ca921fc09c520722f02953131c44a7133ba17d22678a6ed59b3996884c8",
+      "family": "spliceai",
+      "arm": "lncrna",
+      "member": "m5",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/lncrna/m5/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.mrna.m1": {
+      "rel_path": "weights/spliceai/mrna/m1/best.pt",
+      "sha256": "ac92d92be54a0d815a3e61e73fef6425066e75ae8ce8b27f54101a5bf4e9b98f",
+      "family": "spliceai",
+      "arm": "mrna",
+      "member": "m1",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/mrna/m1/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.mrna.m2": {
+      "rel_path": "weights/spliceai/mrna/m2/best.pt",
+      "sha256": "e6b6d3f4fc2553ea4f493507d1f75726a3974db62009de94ce0d8697087a9a0f",
+      "family": "spliceai",
+      "arm": "mrna",
+      "member": "m2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/mrna/m2/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.mrna.m3": {
+      "rel_path": "weights/spliceai/mrna/m3/best.pt",
+      "sha256": "6b4683a35b719fb05f2e29d6c2085093eee49ac30d43c7f865f35f2cabaf28ba",
+      "family": "spliceai",
+      "arm": "mrna",
+      "member": "m3",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/mrna/m3/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.mrna.m4": {
+      "rel_path": "weights/spliceai/mrna/m4/best.pt",
+      "sha256": "0a72fe6bdf018b82ddd38ac34433279e6ad3057323e057c2a59e4051021aee04",
+      "family": "spliceai",
+      "arm": "mrna",
+      "member": "m4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/mrna/m4/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.mrna.m5": {
+      "rel_path": "weights/spliceai/mrna/m5/best.pt",
+      "sha256": "508c7ff01ad9e005005c5bf8e934e52cefd8cebf4f7d6c9fe411e349bf99e8dd",
+      "family": "spliceai",
+      "arm": "mrna",
+      "member": "m5",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/spliceai.ss-class.FT/mrna/m5/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r1t0": {
+      "rel_path": "weights/pangolin/lncrna/r1t0/best.pt",
+      "sha256": "e91d00427ba9c2d24b7f27bb411cf3d08b95b20b8826f5ac1eae131261932333",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r1t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r1t0/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r1t2": {
+      "rel_path": "weights/pangolin/lncrna/r1t2/best.pt",
+      "sha256": "cbd622589ba268dcfcf2f91264af6376833e32d3f7bd13754be025c1cfb06d0d",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r1t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r1t2/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r1t4": {
+      "rel_path": "weights/pangolin/lncrna/r1t4/best.pt",
+      "sha256": "f2e2514ff8dc2f6ec7ddbc55e68dffc27aba0a2753c684abedc7e764da0c5e24",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r1t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r1t4/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r1t6": {
+      "rel_path": "weights/pangolin/lncrna/r1t6/best.pt",
+      "sha256": "0237b2d514e6be00d2f3e3e706951ea75e42944fec874c23a61ac4e138626858",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r1t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r1t6/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r2t0": {
+      "rel_path": "weights/pangolin/lncrna/r2t0/best.pt",
+      "sha256": "3f4d7624a52ff54fdf53f2dd5796a4ca8f0c27f44abd376835f671f455b8319d",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r2t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r2t0/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r2t2": {
+      "rel_path": "weights/pangolin/lncrna/r2t2/best.pt",
+      "sha256": "fe10a50c28a6a198f04c5f49a2db0cc41b4a59ceab5e6eda58469a0ab4783f20",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r2t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r2t2/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r2t4": {
+      "rel_path": "weights/pangolin/lncrna/r2t4/best.pt",
+      "sha256": "f016eb32612a8f28cc6fcf62cfe7db8ec59bcb39a95237e176fcd7a079af10a4",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r2t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r2t4/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r2t6": {
+      "rel_path": "weights/pangolin/lncrna/r2t6/best.pt",
+      "sha256": "0706659b683a64f715b3eea639dba4e8c3932f2d9dfca01d9897048e8b569c40",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r2t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r2t6/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r3t0": {
+      "rel_path": "weights/pangolin/lncrna/r3t0/best.pt",
+      "sha256": "efc4cb31ed4c09242703679563f4c95c67cdc63af4a940dd60a7689be23538ed",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r3t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r3t0/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r3t2": {
+      "rel_path": "weights/pangolin/lncrna/r3t2/best.pt",
+      "sha256": "b388361f87cf0e2f43c43b57334616cb9bbd1dd9d73591d74f049a3dd13d0360",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r3t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r3t2/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r3t4": {
+      "rel_path": "weights/pangolin/lncrna/r3t4/best.pt",
+      "sha256": "cbb7d11b5f454f112f23c20f1a294fbd2f9b1b2beac67fc0731d3e60ed25b8d1",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r3t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r3t4/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.lncrna.r3t6": {
+      "rel_path": "weights/pangolin/lncrna/r3t6/best.pt",
+      "sha256": "18f1b679c4550273c1ea1dc7b70ca7cfe5b16d9f68a512ee553a57d518865d24",
+      "family": "pangolin",
+      "arm": "lncrna",
+      "member": "r3t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/lncrna/r3t6/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r1t0": {
+      "rel_path": "weights/pangolin/mrna/r1t0/best.pt",
+      "sha256": "9a9a286d1ac1b30af7b724cfc14d085548d5e68ff7899ea300db2a4a45ef5407",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r1t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r1t0/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r1t2": {
+      "rel_path": "weights/pangolin/mrna/r1t2/best.pt",
+      "sha256": "60822811df35eac2bb05bfd9bad1266da3d31349262915af6933b620c818cc66",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r1t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r1t2/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r1t4": {
+      "rel_path": "weights/pangolin/mrna/r1t4/best.pt",
+      "sha256": "87ac13a680a3c658ea92d169a1a6237d7c7c927838b95872906c8c54d8fd86eb",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r1t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r1t4/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r1t6": {
+      "rel_path": "weights/pangolin/mrna/r1t6/best.pt",
+      "sha256": "c9a7161ac668f855006e453b5a1d906febc117e1272e636fd2d8ae91adbfb3dc",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r1t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r1t6/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r2t0": {
+      "rel_path": "weights/pangolin/mrna/r2t0/best.pt",
+      "sha256": "96302af7adb6416b0e4655973011e3427a3645613b84f368ee991d4d9c7339b8",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r2t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r2t0/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r2t2": {
+      "rel_path": "weights/pangolin/mrna/r2t2/best.pt",
+      "sha256": "2708c0f0d127086ef431ecae953dd1c3c65c47bd012b074dba3188c3a1658306",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r2t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r2t2/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r2t4": {
+      "rel_path": "weights/pangolin/mrna/r2t4/best.pt",
+      "sha256": "f7a89ec21c6d5acd8eeff76713cf4ebb4fd6354a67dda385990e8f7506eb4867",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r2t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r2t4/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r2t6": {
+      "rel_path": "weights/pangolin/mrna/r2t6/best.pt",
+      "sha256": "544ae1334e3f2cc2b37d54861acd37ab08f5d28a7d6752639a566a126896360d",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r2t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r2t6/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r3t0": {
+      "rel_path": "weights/pangolin/mrna/r3t0/best.pt",
+      "sha256": "254917c07cf2e81c2100138014e24ffd1d8cfd070bf4a5c184b18238d98ce324",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r3t0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r3t0/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r3t2": {
+      "rel_path": "weights/pangolin/mrna/r3t2/best.pt",
+      "sha256": "2882d297fcfa1cbf1f9fe846d088083a4231f612f8b8d89d89befaadfb36971f",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r3t2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r3t2/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r3t4": {
+      "rel_path": "weights/pangolin/mrna/r3t4/best.pt",
+      "sha256": "2e37b6fa4970faec856bfbc19cd20443b3244bf91956d3ee885a42f4f258ad6b",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r3t4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r3t4/best.pt",
+      "faithful_baseline": false
+    },
+    "pangolin.mrna.r3t6": {
+      "rel_path": "weights/pangolin/mrna/r3t6/best.pt",
+      "sha256": "f59ee1d328fb29c74289954913ff6ff28bace372927c4d7b669c7eb2a1af9138",
+      "family": "pangolin",
+      "arm": "mrna",
+      "member": "r3t6",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 1e-05,
+        "num_classes": 3
+      },
+      "source_path": "/ess/scratch/scratch1/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/pangolin.ss-class.FT/mrna/r3t6/best.pt",
+      "faithful_baseline": false
+    },
+    "spliceai.mrna-base.s0": {
+      "rel_path": "weights/spliceai/mrna-base/s0/best.pt",
+      "sha256": "d8793b27bbc00f458319e88a221a90792a747da84b36ead34b5408d2d13f558f",
+      "family": "spliceai",
+      "arm": "mrna-base",
+      "member": "s0",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/dev/cisplice-bases/runs/repro2.s0/repro2.s0.08.0.9047-0.6452.pt",
+      "faithful_baseline": false,
+      "selector": "mrna",
+      "epoch": 8
+    },
+    "spliceai.mrna-base.s1": {
+      "rel_path": "weights/spliceai/mrna-base/s1/best.pt",
+      "sha256": "c0c778ecb3ff75564ce8348a24a4af199108c01b6d81914b34f5ac961edcbe51",
+      "family": "spliceai",
+      "arm": "mrna-base",
+      "member": "s1",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/dev/cisplice-bases/runs/repro2.s1/repro2.s1.09.0.9052-0.5926.pt",
+      "faithful_baseline": false,
+      "selector": "mrna",
+      "epoch": 9
+    },
+    "spliceai.mrna-base.s2": {
+      "rel_path": "weights/spliceai/mrna-base/s2/best.pt",
+      "sha256": "f58d4b810f648510275212b1098f29134a5ac865835c4a20dfc956690e54b4a2",
+      "family": "spliceai",
+      "arm": "mrna-base",
+      "member": "s2",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/dev/cisplice-bases/runs/repro2.s2/repro2.s2.10.0.9103-0.6221.pt",
+      "faithful_baseline": false,
+      "selector": "mrna",
+      "epoch": 10
+    },
+    "spliceai.mrna-base.s3": {
+      "rel_path": "weights/spliceai/mrna-base/s3/best.pt",
+      "sha256": "1056a760918afbe17e45c4913973c320c9cca912c6e542d4fe165b9eb511a708",
+      "family": "spliceai",
+      "arm": "mrna-base",
+      "member": "s3",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/dev/cisplice-bases/runs/repro2.s3/repro2.s3.09.0.9099-0.6011.pt",
+      "faithful_baseline": false,
+      "selector": "mrna",
+      "epoch": 9
+    },
+    "spliceai.mrna-base.s4": {
+      "rel_path": "weights/spliceai/mrna-base/s4/best.pt",
+      "sha256": "f35d35db553275a7741d429c3cefd4c6dd69c050fea65584733c8cbe969af656",
+      "family": "spliceai",
+      "arm": "mrna-base",
+      "member": "s4",
+      "config": {
+        "mode": "vanilla",
+        "flank": 5000,
+        "window": 5000,
+        "bn_eps": 0.001,
+        "num_classes": 3
+      },
+      "source_path": "/data1/Documents/cisplice/cisplice/dev/cisplice-bases/runs/repro2.s4/repro2.s4.08.0.9100-0.6153.pt",
+      "faithful_baseline": false,
+      "selector": "mrna",
+      "epoch": 8
+    }
+  }
+}

@@ -1,0 +1,41 @@
+# Runtime environment of the loris-manuscript scripts (scoring, metrics, release build).
+# Versions are those of the lab0 env every released number was re-checked in
+# (`~/opt/miniforge3/envs/torch`, Linux x86-64, CUDA 12.8). Training ran on other hosts with
+# other torch builds; the per-arm training versions are in finetune/README.md ("Runtime env").
+#
+#   mamba env create -f environment.yml && conda activate loris-manuscript
+# `loris` (shuffle test, R_PD/PP, S_3nt) comes from loris-splicing (pinned below); to develop
+# against a local checkout instead: pip install -e ../loris-splicing
+name: loris-manuscript
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11.13
+  - h5py=3.14.0
+  - pandas=2.3.1
+  - pyarrow=21.0.0
+  - pyfaidx=0.8.1.4
+  - pysam=0.23.1
+  - scipy=1.16.0
+  - statsmodels=0.14.5
+  - tqdm=4.67.1
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.7.1+cu128
+      - numpy==2.3.1
+      - polars==1.31.0
+      - scikit-learn==1.7.1
+      - pytabix==0.1
+      - pyliftover==0.4.1
+      - safetensors==0.5.3
+      - einops==0.8.1
+      - transformers==4.53.3             # SpliceBERT (training used 4.57.1)
+      - sinkhorn-transformer==0.11.4     # SpliceTransformer
+      - axial-positional-embedding==0.3.12
+      # AlphaGenome PyTorch port, version 0.3.1.dev12+g0f1bd2e78 (training used 0.3.0);
+      # base weights `model_all_folds.safetensors` are not redistributed, set ALPHAGENOME_WEIGHTS
+      - alphagenome-pytorch @ git+https://github.com/genomicsxai/alphagenome-pytorch.git@0f1bd2e78948d30aa2511cdf98a2b14f53c9c2d1
+      - loris-splicing @ git+https://github.com/chenkenbio/loris-splicing.git@v1.0.0
+      - pytest

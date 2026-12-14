@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loris-manuscript"
+version = "1.0.0"
+description = "Analysis code of the LORIS manuscript (fine-tuning, shuffle test, variant effects, release build)"
+authors = [{ name = "Ken Chen", email = "chenkenbio@gmail.com" }]
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# the shuffle test, R_PD/PP and S_3nt^corr functions (`import loris`); for development:
+# pip install -e ../loris-splicing
+dependencies = [
+    "loris-splicing @ git+https://github.com/chenkenbio/loris-splicing.git@v1.0.0",
+    "numpy",
+    "polars",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "h5py"]
+
+[tool.setuptools]
+packages = []

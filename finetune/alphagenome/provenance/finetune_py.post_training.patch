@@ -1,0 +1,166 @@
+--- a/cisplice/train/finetune.py
++++ b/cisplice/train/finetune.py
+@@ -50,8 +50,9 @@
+ * **Every-epoch checkpoints** (``--save-every-epoch``, needs ``--ckpt-prefix``): write the
+   ``PREFIX.<EE>.<obj1>-<obj2>.pt`` file every epoch (not only improving ones) and add a
+   ``last`` selector (final epoch) to ``summary.json`` ``per_selector``.
+-* **Original SpliceAI data path** (``--tx-table TXT`` [+ ``--shard-genes 100``], one train
+-  arm): train windows tile whole transcripts with ``N`` / ignored labels outside them
++* **Original SpliceAI data path** (``--tx-table TXT [TXT ...]``, one table per train arm
++  [+ ``--shard-genes 100``, one arm only]): train windows tile whole transcripts with ``N`` /
++  ignored labels outside them
+   (``SpliceSiteBedDataset(tx_table=...)``; val/test untouched), and ``--shard-genes`` draws
+   batches like ``train_model.py``: a random gene shard (with replacement), shuffled, split
+   into ``grad_accum`` equal micro-batches per step (:class:`ShardBatchSampler`).
+@@ -71,6 +72,9 @@
+   per-channel Pearson r / MSE (``aux_*`` keys). Every checkpoint holds the **backbone**
+   (vanilla ``SpliceAI``, loadable by every eval tool); the full wrapper goes to
+   ``aux/<stem>.aux.pt``.
++* **Pangolin label smoothing** (``--label-smoothing EPS``): cross-entropy against soft
++  targets (:class:`SmoothedSpliceCE`; Zeng & Li 2022 use EPS = 0.05) instead of one-hot.
++  Logged train loss then carries an entropy floor (not comparable to EPS = 0 runs).
+ 
+ Recipe (fixed defaults; see ``--help`` to override)
+ ---------------------------------------------------
+@@ -161,6 +165,39 @@
+     return sq.sum() / valid.sum().clamp(min=1)
+ 
+ 
++class SmoothedSpliceCE(nn.Module):
++    """Cross-entropy against Pangolin-style label-smoothed (none, donor, acceptor) targets.
++
++    Pangolin (Zeng & Li 2022) trains on unspliced -> (0.95, 0.05), spliced -> (0.05, 0.95).
++    In the 3-class head a ``none`` position splits its ``eps`` mass evenly between donor
++    and acceptor; a donor / acceptor site puts ``eps`` on ``none`` and 0 on the other site
++    class. ``IGNORE_INDEX`` positions are excluded; like :func:`masked_mse`, masks with
++    ``where`` (no host-device sync). ``eps = 0`` equals
++    ``nn.CrossEntropyLoss(ignore_index=IGNORE_INDEX)``.
++
++    Parameters
++    ----------
++    eps : float
++        Smoothing mass moved off the true class.
++    """
++
++    table: torch.Tensor
++
++    def __init__(self, eps: float) -> None:
++        super().__init__()
++        table = torch.tensor([[1.0 - eps, eps / 2, eps / 2],   # none
++                              [eps, 1.0 - eps, 0.0],           # donor
++                              [eps, 0.0, 1.0 - eps]])          # acceptor
++        self.register_buffer("table", table)
++
++    def forward(self, logits: torch.Tensor, label: torch.Tensor) -> torch.Tensor:
++        """Mean soft-target NLL of ``logits`` ``(N, 3)`` over the non-ignored ``label`` ``(N,)``."""
++        valid = label != IGNORE_INDEX
++        target = self.table[torch.where(valid, label, 0)]
++        nll = -(target * torch.log_softmax(logits.float(), dim=-1)).sum(-1)
++        return torch.where(valid, nll, 0.0).sum() / valid.sum().clamp(min=1)
++
++
+ def save_run_checkpoint(path: Path, model: nn.Module, meta: dict[str, Any]) -> None:
+     """Save ``model`` to ``path``; a :class:`SignalAuxSpliceAI` saves its **backbone** there.
+ 
+@@ -594,10 +631,10 @@
+                    help="draw N train windows per epoch (concatenated random permutations, "
+                         "no replacement within a pass) instead of one shuffled pass; fixes "
+                         "steps/epoch independent of the train-set size")
+-    p.add_argument("--tx-table", default=None, metavar="TXT",
+-                   help="(one train arm) SpliceAI transcript table (e.g. gtex_dataset.GRCh37.txt): "
+-                        "TRAIN windows tile whole transcripts, N sequence + ignored labels outside "
+-                        "them (val/test unchanged)")
++    p.add_argument("--tx-table", nargs="+", default=None, metavar="TXT",
++                   help="SpliceAI transcript table (e.g. gtex_dataset.GRCh37.txt), one per train "
++                        "arm (--bed order): TRAIN windows tile whole transcripts, N sequence + "
++                        "ignored labels outside them (val/test unchanged)")
+     p.add_argument("--mask-bed", default=None, metavar="BED",
+                    help="stranded intervals (chrom start end strand) set to ignore (-100) in "
+                         "the TRAIN labels; windows left fully ignored are dropped (val/test "
+@@ -631,6 +668,9 @@
+     p.add_argument("--n-halvings", type=int, default=4,
+                    help="(constant_halvings) number of LR halvings over the remaining steps")
+     p.add_argument("--weight-decay", type=float, default=1e-4)
++    p.add_argument("--label-smoothing", type=float, default=0.0, metavar="EPS",
++                   help="Pangolin-style soft targets (SmoothedSpliceCE; 0.05 = Pangolin). "
++                        "Default 0: plain one-hot cross-entropy")
+     p.add_argument("--effective-batch", type=int, default=64, help="post-accumulation batch")
+     p.add_argument("--micro-batch", type=int, default=8, help="per-forward batch (GPU-sized)")
+     p.add_argument("--val-batch", type=int, default=16)
+@@ -744,10 +784,11 @@
+         raise SystemExit("--train-num-val-genes requires --val-bed (validation-only arms)")
+     train_num_val_genes = (args.num_val_genes if args.train_num_val_genes is None
+                            else args.train_num_val_genes)
+-    if args.tx_table and n_arms != 1:
+-        raise SystemExit("--tx-table needs exactly one train arm (--bed)")
+-    if args.shard_genes is not None and not args.tx_table:
+-        raise SystemExit("--shard-genes requires --tx-table")
++    if args.tx_table and len(args.tx_table) != n_arms:
++        raise SystemExit(f"--tx-table ({len(args.tx_table)}) needs one table per train arm "
++                         f"(--bed: {n_arms})")
++    if args.shard_genes is not None and not (args.tx_table and n_arms == 1):
++        raise SystemExit("--shard-genes requires --tx-table with exactly one train arm")
+     if (args.aux_weight or args.signal_bin != 1) and not args.signal_track:
+         raise SystemExit("--aux-weight / --signal-bin require --signal-track")
+     if args.aux_weight_end is not None and not (
+@@ -760,7 +801,8 @@
+     if args.signal_track:  # items become (seq, label, signal, index)
+         ds_cls = SpliceSiteBedSignalDataset
+         sig_kw = {"signal_tracks": args.signal_track, "signal_bin": args.signal_bin}
+-    tx_kw = {"tx_table": args.tx_table} if args.tx_table else {}
++    tx_kws = ([{"tx_table": t} for t in args.tx_table] if args.tx_table
++              else [{} for _ in beds])  # per train arm
+     mask_kw = {"mask_bed_path": args.mask_bed} if args.mask_bed else {}
+ 
+     common = dict(window_size=args.window, flanking_size=args.flank,
+@@ -770,7 +812,7 @@
+     train_datasets = [ds_cls(split="train", bed_path=b, genome_h5=g,
+                              **{**common, "num_val_genes": train_num_val_genes}, **tx_kw,
+                              **mask_kw, **sig_kw)
+-                      for b, g in zip(beds, genomes)]
++                      for b, g, tx_kw in zip(beds, genomes, tx_kws)]
+     val_datasets = [ds_cls(split="val", bed_path=b, genome_h5=g, **common, **sig_kw)
+                     for b, g in zip(val_beds, val_genomes)]
+     train_ds = train_datasets[0] if n_arms == 1 else ConcatDataset(train_datasets)
+@@ -789,7 +831,8 @@
+                     name, len(vds), vds.dataset, vds.genome)
+ 
+     if args.tx_table:
+-        logger.info("tx mode (train only): %s", args.tx_table)
++        for b, t in zip(beds, args.tx_table):
++            logger.info("tx mode (train only): %s <- %s", Path(b).name, t)
+     if args.mask_bed:
+         logger.info("label mask (train only): %s; fully-ignored windows dropped per arm: %s",
+                     args.mask_bed, [tds.n_mask_dropped for tds in train_datasets])
+@@ -862,7 +905,11 @@
+                     args.aux_weight, args.aux_weight_end,
+                     max(1, int(args.aux_decay_frac * total_steps)))
+     scaler = torch.amp.GradScaler(device.type, enabled=use_amp)
+-    criterion = nn.CrossEntropyLoss(ignore_index=IGNORE_INDEX)
++    if args.label_smoothing > 0:
++        criterion = SmoothedSpliceCE(args.label_smoothing).to(device)
++        logger.info("loss: label-smoothed CE, eps=%g", args.label_smoothing)
++    else:
++        criterion = nn.CrossEntropyLoss(ignore_index=IGNORE_INDEX)
+     logger.info("params=%d trainable=%d steps/epoch=%d total_steps=%d init_meta=%s",
+                 num_params, num_trainable, steps_per_epoch, total_steps,
+                 {k: init_meta.get(k) for k in ("family", "member", "source")})
+@@ -897,6 +944,8 @@
+         "amp_dtype": args.amp_dtype,
+         "objective": args.objective,  # early-stop selector (top1l default, or auprc)
+     }
++    if args.label_smoothing > 0:
++        config["label_smoothing"] = args.label_smoothing
+     if n_val_arms > 1:
+         config["val_names"] = val_names
+     if args.select_per_arm:
+@@ -915,7 +964,8 @@
+     if args.save_every_epoch:
+         config["save_every_epoch"] = True
+     if args.tx_table:
+-        config["tx_table"] = str(args.tx_table)
++        config["tx_table"] = (str(args.tx_table[0]) if len(args.tx_table) == 1
++                              else [str(t) for t in args.tx_table])
+     if args.mask_bed:
+         config["mask_bed"] = str(args.mask_bed)
+     if args.label_tile is not None:

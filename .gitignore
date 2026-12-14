@@ -1,0 +1,18 @@
+# data/ and model_weights/ are symlinks to ../loris-zenodo/{data,model_weights} (the Zenodo deposit)
+/zenodo/
+/zenodo.*/
+/model_weights
+/data
+__pycache__/
+.pytest_cache/
+/runs
+/upload
+# run records: listed in finetune/MANIFEST.tsv, not distributed (git or Zenodo)
+*.summary.json
+*.epoch_checkpoints.tsv
+split_counts.tsv
+finetune/data_prep/logs/
+# local notes / superseded Oct-30 deposit build
+checklist
+CLAUDE.md
+scripts/zenodo/

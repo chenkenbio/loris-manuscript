@@ -1,0 +1,20 @@
+{
+  "a_ex": 0,
+  "a_in": 12,
+  "d_ex": 2,
+  "d_in": 6,
+  "mode": "mpra",
+  "provenance": {
+    "table": "/data1/Documents/cisplice/cisplice-data/data/benchmark-MPRA/opensplice.refined.GRCh38.tsv",
+    "effect_col": "delta_psi_pct",
+    "subset": "mut_type==sub",
+    "n_variants": 306343,
+    "range": 30,
+    "lag": 1,
+    "alpha": 0.05,
+    "min_cliff_delta": 0.147,
+    "scc_thr": 0.1,
+    "rule": "final = max(cliff_edge, scc_edge) per side",
+    "note": "MPRA-calibrated window (mpra-mode); recalibrate with scripts/calibrate_cutoff.py."
+  }
+}

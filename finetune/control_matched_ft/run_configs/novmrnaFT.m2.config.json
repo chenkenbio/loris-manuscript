@@ -1,0 +1,42 @@
+{
+  "init_ckpt": "/home/kenchen/Documents/cisplice/cisplice/analysis/spliceai-pangolin_FT/init/spliceai_m2.init.pt",
+  "bed": "/home/kenchen/Documents/cisplice/cisplice/analysis/spliceai_newpc_ft/csp060.spliceai_novel_mrna_lncrna_FT/data/gtex.chr3579.GRCh37.bed.gz",
+  "genome_h5": "/tmp/kenchen-18211427/genome.fa.h5",
+  "window": 5000,
+  "flank": 5000,
+  "num_val_genes": 400,
+  "split_seed": 0,
+  "model": "vanilla",
+  "model_class": "loris_core.models.spliceai.SpliceAI",
+  "num_params": 696739,
+  "num_trainable": 696739,
+  "flanking": 5000,
+  "optimizer": "adamw",
+  "schedule": "cosine",
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "effective_batch": 64,
+  "micro_batch": 8,
+  "grad_accum": 8,
+  "max_epochs": 20,
+  "max_steps": null,
+  "patience": 5,
+  "min_delta": 0.0,
+  "seed": 0,
+  "amp": true,
+  "amp_dtype": "float16",
+  "objective": "top1l",
+  "val_names": [
+    "mrna",
+    "lncrna"
+  ],
+  "select_per_arm": true,
+  "val_bed": [
+    "/home/kenchen/Documents/cisplice/cisplice/analysis/spliceai_newpc_ft/csp060.spliceai_novel_mrna_lncrna_FT/data/gtex.chr3579.GRCh37.bed.gz",
+    "/home/kenchen/Documents/cisplice/cisplice/analysis/spliceai_newpc_ft/csp060.spliceai_novel_mrna_lncrna_FT/data/lncrna.chr3579.GRCh37.bed.gz"
+  ],
+  "val_genome_h5": [
+    "/tmp/kenchen-18211427/genome.fa.h5",
+    "/tmp/kenchen-18211427/genome.fa.h5"
+  ]
+}

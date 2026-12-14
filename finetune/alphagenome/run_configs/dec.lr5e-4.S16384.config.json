@@ -1,0 +1,46 @@
+{
+  "init_ckpt": "/home/kenchen/Documents/cisplice/cisplice/analysis/alphagenome_ft/init/ag.dec.S16384.F4096.init.pt",
+  "bed": "/home/kenchen/Documents/cisplice/cisplice/data/spliceai-data/hg38/gencode_v50_lncrna_dataset.GRCh38.bed.gz",
+  "genome_h5": "/home/kenchen/db/gencode/GRCh38/GRCh38.primary_assembly.genome.fa.h5",
+  "window": 8192,
+  "flank": 4096,
+  "num_val_genes": 1000,
+  "split_seed": 0,
+  "model": "vanilla",
+  "model_class": "loris_core.models.alphagenome.AlphaGenomeForSpliceSite",
+  "num_params": 451412618,
+  "num_trainable": 960005,
+  "flanking": 4096,
+  "optimizer": "adamw",
+  "schedule": "cosine",
+  "lr": 0.0005,
+  "weight_decay": 0.0001,
+  "effective_batch": 16,
+  "micro_batch": 16,
+  "grad_accum": 1,
+  "max_epochs": 15,
+  "max_steps": null,
+  "patience": 4,
+  "min_delta": 0.0,
+  "seed": 0,
+  "amp": false,
+  "amp_dtype": "float16",
+  "objective": "auprc",
+  "val_names": [
+    "lncrna",
+    "mrna"
+  ],
+  "select_per_arm": true,
+  "patience_on": "lncrna",
+  "samples_per_epoch": 9000,
+  "mask_bed": "/home/kenchen/Documents/cisplice/cisplice/analysis/alphagenome_ft/data/offtarget_mask.v50_allgene_minus_lncrna.GRCh38.bed.gz",
+  "label_tile": 1000,
+  "val_bed": [
+    "/home/kenchen/Documents/cisplice/cisplice/data/spliceai-data/hg38/gencode_v50_lncrna_dataset.GRCh38.bed.gz",
+    "/home/kenchen/Documents/cisplice/cisplice/data/spliceai-data/hg38/gtex_primary_dataset.GRCh38.bed.gz"
+  ],
+  "val_genome_h5": [
+    "/home/kenchen/db/gencode/GRCh38/GRCh38.primary_assembly.genome.fa.h5",
+    "/home/kenchen/db/gencode/GRCh38/GRCh38.primary_assembly.genome.fa.h5"
+  ]
+}

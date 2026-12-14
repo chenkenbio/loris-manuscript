@@ -1,0 +1,7 @@
+task	arm	lr
+0	lora	1e-4
+1	lora	5e-4
+2	lora	1e-3
+3	full	1e-5
+4	full	3e-5
+5	full	1e-4

@@ -1,0 +1,4 @@
+task	arm	lr
+0	head	5e-4
+1	dec	5e-4
+2	tower	5e-4

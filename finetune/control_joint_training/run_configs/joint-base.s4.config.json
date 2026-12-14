@@ -1,0 +1,38 @@
+{
+  "init_ckpt": "/home/kenchen/Documents/cisplice/cisplice/dev/cisplice-bases/data/spliceai.scratch.init.s4.pt",
+  "bed": [
+    "/home/kenchen/Documents/cisplice/cisplice/data/spliceai-data/gtex_dataset.GRCh37.bed.gz",
+    "/home/kenchen/Documents/cisplice/cisplice/data/spliceai-data/gencode_v50lift37_lncrna_dataset.GRCh37.bed.gz"
+  ],
+  "genome_h5": [
+    "/tmp/kenchen-15399869/genome.fa.h5",
+    "/tmp/kenchen-15399869/genome.fa.h5"
+  ],
+  "window": 5000,
+  "flank": 5000,
+  "num_val_genes": 1000,
+  "split_seed": 0,
+  "model": "vanilla",
+  "flanking": 5000,
+  "optimizer": "adamw",
+  "schedule": "cosine",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "effective_batch": 64,
+  "micro_batch": 32,
+  "grad_accum": 2,
+  "max_epochs": 20,
+  "max_steps": null,
+  "patience": 5,
+  "min_delta": 0.0,
+  "seed": 4,
+  "amp": true,
+  "amp_dtype": "bfloat16",
+  "objective": "approx_ap",
+  "val_names": [
+    "mrna",
+    "lncrna"
+  ],
+  "select_per_arm": true,
+  "ckpt_prefix": "joint-base.s4"
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loris_core"
+version = "0.0.1"
+description = "Splicing prediction: splice-site identification and variant splicing-effect scoring."
+requires-python = ">=3.10"
+authors = [{ name = "Ken Chen", email = "chenkenbio@gmail.com" }]
+dependencies = [
+    "numpy",
+    "h5py",
+    "polars",
+    "pandas",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+torch = ["torch"]
+
+[tool.setuptools.packages.find]
+include = ["loris_core*"]
