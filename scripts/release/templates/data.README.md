@@ -6,7 +6,8 @@ block-shuffle chunk orders and scores, exact-site variant-effect predictions of 
 and their LORIS versions (and of three SpliceAI training controls) on five benchmarks, the
 held-out-chromosome splice-site accuracy of SpliceAI and SpliceAI-LORIS, the 3-nt periodicity
 changes of the OpenSplice 1-nt deletions, and the rare-variant (LCL) benchmark rows with the RNA-seq
-accessions. The model weights are a sibling record (`model_weights/`). [Panels](#panels) maps every figure panel and table to its
+accessions. The model weights are in the same Zenodo record (`model_weights.tar.gz`); AlphaGenome-LORIS
+is not deposited ([Licences](#licences-and-third-party-data)). [Panels](#panels) maps every figure panel and table to its
 files here and to the code that computes it; the rest of this README names analyses, not panels.
 
 Every table is copied from the manuscript's recorded outputs (values kept as their source text),
@@ -18,6 +19,79 @@ running the released compute code on them, and compares them with the values the
 exception is 21 of the 50 prediction cells (benchmark × model). In these, the score was replaced by
 the sum of exact-site per-site re-scores, which changes the benchmark metric by at most 4.8e-3
 (Vex-seq SpliceTransformer, ρ_all −4.8e-3) ([Copied, replaced, versioned](#copied-replaced-versioned)).
+
+## Licences and third-party data
+
+Our own data in this folder are released under **CC BY 4.0**
+(https://creativecommons.org/licenses/by/4.0/): the tables, model predictions and derived columns
+we made (scores, per-site columns, REF / ALT probabilities, shuffle orders and scores, exon sets,
+accuracy, periodicity, LCL and fidelity tables). CC BY 4.0 does **not** cover the third-party
+values and the AlphaGenome outputs listed below, which keep their own terms. This section states
+the terms as we read them; it is not legal advice.
+
+**OpenSplice: CC BY-NC 4.0** (https://creativecommons.org/licenses/by-nc/4.0/; non-commercial use
+only). Every value that comes from OpenSplice keeps that licence: the measured ΔΨ and the OpenSplice
+identifiers and labels, i.e. `variant_id`, `gene`, `exon_id`, `region_label`, `delta_psi_pct` and
+the variant descriptions read from the ids (`mut_type`, `del_len`) in `predictions/opensplice.tsv.gz`;
+`variant_id` as the key of `predictions/controls.opensplice.tsv.gz` and
+`predictions/opensplice.refalt.tsv.gz`; and `variant_id`, `exon_key`, `delta_psi_pct` in
+`periodicity/opensplice_del1_s3nt.tsv.gz`. Source: Quarantani, G. et al. OpenSplice: the impact of
+half a million mutations on the alternative splicing of 600 human exons. *bioRxiv* (2026),
+https://doi.org/10.64898/2026.05.22.727141 (CC BY-NC 4.0); data on figshare,
+https://doi.org/10.6084/m9.figshare.32337414. Our changes: the variants are mapped to GRCh38
+VCF-style records with the exon's annotated sites (`chrom`, `pos`, `ref`, `alt`, `strand`,
+`acceptor_pos`, `donor_pos`, `exon_start`, `exon_end`, `del_start`, `del_end`, distances); the
+donor of exon GNAO1_e2 is corrected; the region partition `region`, `snv_class` and
+`del_stop_status` are added; and the model predictions are added. The measured values are copied
+unchanged (as text).
+
+**Vex-seq, MaPSy and MFASS: Apache-2.0, via the MMSplice paper repository.** We took these
+benchmark tables from https://github.com/gagneurlab/MMSplice_paper (Apache License 2.0,
+"Copyright (c) 2018 Jun Cheng."; Cheng, J. et al. *Genome Biol.* 20, 48 (2019)). The licence is
+copied verbatim (from commit `89e9885`) into `predictions/LICENSE.MMSplice_paper.txt`. Our changes:
+reformatted to one row per variant with VCF-style records and the exon's annotated sites
+(Vex-seq lifted from GRCh37 to GRCh38, the original GRCh37 record kept in `pos_hg19`, `ref_hg19`,
+`alt_hg19`; MaPSy and MFASS kept on GRCh37), columns renamed, flags added (`sdv`,
+`esm_consistent`, `fig2d_ed7_set`), and the model predictions added; the measured values (ΔΨ, read
+counts, log ratios) are copied unchanged. Please also cite the original assays: Vex-seq, Adamson,
+S. I., Zhan, L. & Graveley, B. R. *Genome Biol.* 19, 71 (2018); MaPSy, Soemedi, R. et al. *Nat.
+Genet.* 49, 848–855 (2017), both as released for the CAGI5 challenges (Critical Assessment of
+Genome Interpretation); MFASS, Chong, R. et al. *Mol. Cell* 73, 183–194 (2019).
+
+**FAS exon 6.** The PSI values and mutant sequences of `predictions/fas.tsv.gz` are from GEO
+GSE244179 (https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244179). Cite Baeza-Centurión, P.
+et al. Deep indel mutagenesis reveals the regulatory and modulatory architecture of alternative
+exon splicing. *Nat. Commun.* 16, 8117 (2025). Our changes: VCF-style GRCh38 / GRCh37 records with
+the annotated exon-6 sites, grouping of equivalent names (`seq_group`, `n_names_in_group`), and the
+model predictions.
+
+**AlphaGenome outputs: AlphaGenome Output Terms of Use (not CC BY 4.0).** The AlphaGenome and
+AlphaGenome-LORIS predictions in this folder are AlphaGenome Output: every column whose name starts
+with `alphagenome.` in `predictions/` (the scores, the per-site `dP` columns and the REF / ALT
+probabilities of `<benchmark>.refalt.tsv.gz`); the rows of `shuffle/scores.mrna.tsv.gz` and
+`shuffle/scores.lncrna.tsv.gz` whose `model` is `alphagenome.published`, `alphagenome.base` or
+`alphagenome.loris`; and the rows of `predictions/fidelity.tsv` and `shuffle/fidelity.tsv` computed
+from them.
+
+> **These AlphaGenome outputs and output derivatives are provided under and subject to the
+> AlphaGenome Output Terms of Use found at
+> https://deepmind.google.com/science/alphagenome/output-terms. By using this information, you
+> agree to AlphaGenome Output Terms of Use found at
+> https://deepmind.google.com/science/alphagenome/output-terms.**
+
+No other terms (including CC BY 4.0) apply to them. Modifications we made to the AlphaGenome
+Output: we keep only the splice-site probabilities at the exon's two annotated sites and report
+the exact-site readout, ΔP = P(ALT) − P(REF) at the acceptor and the donor (per-site columns),
+their sum (score; [Score](#score)), the REF / ALT probabilities, and P of the reference vs the
+block-shuffled exon sequences. Predictions were computed with the PyTorch port
+`alphagenome-pytorch` of the AlphaGenome weights; the `alphagenome.loris` outputs come from our
+fine-tuned adapter (AlphaGenome-LORIS) on that model.
+
+**AlphaGenome-LORIS weights are not deposited.** The AlphaGenome Model Terms allow sharing a
+derivative of the model parameters only with non-commercial organisations, which an open download
+cannot ensure. The adapter is available for non-commercial use from Ken Chen
+(chenkenbio [at] gmail.com). The other LORIS weights and their licences are in `model_weights.tar.gz`
+of this record (its `README.md`).
 
 ## Panels
 
@@ -35,7 +109,7 @@ annotation from https://www.gencodegenes.org/.
 | Fig. 1e | G / U frequencies around coding mRNA and lncRNA splice sites | public | `periodicity/fig1_pwm/compute_site_pwm.py`, `periodicity/fig1_pwm/compute_periodicity.py` (`periodicity/run_all.sh`) |
 | Fig. 1f, Supplementary Fig. 4 | normalized 3-nt periodicity of length-matched exons | `exons/periodicity_matched.tsv`, `exons/periodicity_matched.mrna.bed`, `exons/periodicity_matched.lncrna.bed` | `periodicity/fig1_pwm/compute_periodicity_exon.py`, `periodicity/fig1_pwm/compute_periodicity_exon_match.py`, `periodicity/fig1_pwm/length_score.py`, `loris.s3nt_corr` |
 | Fig. 1g | R_PD/PP of coding vs lncRNA exons | `shuffle/scores.mrna.tsv.gz`, `shuffle/scores.lncrna.tsv.gz`, `exons/shuffle_lncrna_cpc2free.bed` | `shuffle_test/metrics/compute_rshuffle_models.py` |
-| Fig. 2a | LORIS fine-tuning | `model_weights/` (sibling record) | `finetune/` |
+| Fig. 2a | LORIS fine-tuning | `model_weights.tar.gz` of this record (AlphaGenome-LORIS on request, see [Licences](#licences-and-third-party-data)) | `finetune/` |
 | Fig. 2b | deletion- and shuffle-based bias, base vs LORIS | `predictions/opensplice.tsv.gz`, `shuffle/scores.mrna.tsv.gz` | `deletion_bias/compute_del1v3_bias.py`, `shuffle_test/metrics/compute_shuffle_bias.py`, `shuffle_test/metrics/summarize_shuffle_bias.py` |
 | Fig. 2c | control training strategies: bias and OpenSplice ρ_all | `predictions/controls.opensplice.tsv.gz`, `shuffle/scores.mrna_controls.tsv.gz` (+ the Fig. 2b files) | `deletion_bias/compute_del1v3_bias.py`, `shuffle_test/metrics/compute_shuffle_bias.py`, `variant_effect/controls/matched_ft/compute_controls.py` |
 | Fig. 2d, Supplementary Table 2 | five-benchmark performance | `predictions/opensplice.tsv.gz`, `predictions/vexseq.tsv.gz`, `predictions/fas.tsv.gz`, `predictions/mapsy.tsv.gz`, `predictions/mfass.tsv.gz` | `variant_effect/metrics/` (metric definitions), recomputed by `scripts/release/collect_predictions.py` |
@@ -101,6 +175,7 @@ predictions/
  |- controls.<benchmark>.tsv.gz          the 3 SpliceAI training controls, same rows and key (5 files)
  |- <benchmark>.refalt.tsv.gz            member-mean REF / ALT site probabilities of the 10 arms (5 files)
  |- fidelity.tsv                         metrics recomputed from these tables vs the values the figures drew
+ |- LICENSE.MMSplice_paper.txt           Apache-2.0 licence of the MMSplice_paper repository (Vex-seq, MaPSy, MFASS source)
 accuracy/
  |- spliceai.base.mrna.metrics.tsv       SpliceAI on the mRNA test set: AP and top-1L of each member + ensemble
  |- spliceai.base.mrna.pr_curve.tsv      its ensemble PR curves (donor, acceptor)

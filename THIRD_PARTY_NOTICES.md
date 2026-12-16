@@ -25,7 +25,7 @@ them. The terms below are those stated in each base model's repository; check th
 | SpliceAI-LORIS | SpliceAI (Jaganathan et al. 2019; Illumina, `spliceai{1..5}.h5`) | model weights CC BY-NC 4.0 (commercial use needs an Illumina licence); SpliceAI code PolyForm Strict 1.0.0 |
 | Pangolin-LORIS | Pangolin v2 (Zeng & Li 2022; tkzeng/Pangolin `final.<r>.<t>.3.v2`) | GPL-3.0 |
 | SpliceBERT-LORIS | SpliceBERT `SpliceBERT.1024nt` (Chen et al. 2024) and its SpliceAI-GTEx fine-tunes | BSD 3-Clause |
-| AlphaGenome-LORIS | AlphaGenome (Avsec et al.), PyTorch port `alphagenome-pytorch` | AlphaGenome Model Terms (Google DeepMind) for the parameters and derivatives; the port is Apache-2.0. The base weights are not redistributed |
+| AlphaGenome-LORIS | AlphaGenome (Avsec et al.), PyTorch port `alphagenome-pytorch` | not distributed on Zenodo (AlphaGenome Model Terms: derivatives of the parameters may be shared only with non-commercial organisations); available for non-commercial use from chenkenbio [at] gmail.com. The base weights are not redistributed |
 | SpliceTransformer-LORIS | SpliceTransformer `SpTransformer_pytorch.ckpt` | Apache-2.0 |
 
 ## Data

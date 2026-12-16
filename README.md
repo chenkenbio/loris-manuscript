@@ -1,8 +1,10 @@
 # LORIS manuscript code
 
 Analysis code for *LORIS* (LncRNA-Optimized, Reading frame-Insensitive Splicing prediction:
-lncRNA fine-tuning of splicing models to reduce reading frame bias; Chen et al., in preparation).
-Processed data and model weights are on Zenodo ([DOI]); the general-purpose tools (shuffle test,
+lncRNA fine-tuning of splicing models to reduce reading frame bias; Chen et al., bioRxiv 2026,
+<https://doi.org/10.64898/2026.12.14.773968>).
+Processed data and model weights are on Zenodo
+([10.5281/zenodo.25136445](https://doi.org/10.5281/zenodo.25136445)); the general-purpose tools (shuffle test,
 splice-site prediction, VCF scoring with the LORIS models) are the separate package
 [loris-splicing](https://github.com/chenkenbio/loris-splicing).
 
@@ -24,10 +26,10 @@ scripts/release/       builds and checks the Zenodo data folder, packs the uploa
 tests/                 pytest: scorer unit tests + fidelity against the manuscript's stored results
 ```
 
-`data/` and `model_weights/` are the Zenodo records unpacked next to the code (git-ignored; the
-maintainers' copies are symlinks to `../loris-zenodo/`). Every compute script reads `data/` by default
-(`--data-dir` to change it). Which script makes which figure panel, from which file, is listed in one
-table: `data/README.md`, section "Panels". Scratch outputs go to the git-ignored `runs/`.
+`data/` and `model_weights/` are the two tarballs of the Zenodo record unpacked next to the code
+(git-ignored; the maintainers' copies are symlinks to `../loris-zenodo/`). Every compute script reads
+`data/` by default (`--data-dir` to change it). Which script makes which figure panel, from which file,
+is listed in one table: `data/README.md`, section "Panels". Scratch outputs go to the git-ignored `runs/`.
 
 Each folder has a `README.md` (what each file does, the commands used for the manuscript) and, for
 copied code, a `MANIFEST.tsv` (source path + sha256) and `PATCHES.md` (every change to a copy).
@@ -37,7 +39,8 @@ copied code, a `MANIFEST.tsv` (source path + sha256) and `PATCHES.md` (every cha
 ```bash
 mamba env create -f environment.yml && conda activate loris-manuscript   # pins torch, transformers, ...
 pip install -e ../loris-splicing          # only to develop against a local loris-splicing checkout
-# data: download data.tar.gz and model_weights.<model>.tar.gz from Zenodo and unpack them here
+wget https://zenodo.org/records/25136445/files/data.tar.gz && tar xzf data.tar.gz
+wget https://zenodo.org/records/25136445/files/model_weights.tar.gz && tar xzf model_weights.tar.gz
 python -m pytest tests -q
 ```
 

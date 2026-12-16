@@ -168,6 +168,8 @@ done
 # --- 4. README, fidelity merge, doc + stale checks, weights sha256 -----------------------------
 echo; echo "[$(date '+%F %T')] 4. README + checks"
 cp "$HERE/templates/data.README.md" "$DATA/README.md"
+# Apache-2.0 licence of the Vex-seq / MaPSy / MFASS source repository (verbatim, gagneurlab/MMSplice_paper@89e9885)
+cp "$HERE/templates/LICENSE.MMSplice_paper.txt" "$DATA/predictions/LICENSE.MMSplice_paper.txt"
 "$PY" "$HERE/check_release.py" --data-dir "$DATA" --weights-dir "$MW" --fidelity-dir "$FID" \
     --since "$STAMP" > "$DATA/logs/check_release.$TS.log" 2>&1 \
     || { echo "  check_release: FAILED, see $DATA/logs/check_release.$TS.log"; tail -8 "$DATA/logs/check_release.$TS.log"; exit 1; }

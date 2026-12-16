@@ -15,6 +15,12 @@
 # collect_release.sh has passed. Extracting every model tarball into one folder rebuilds
 # model_weights/ exactly (`sha256sum -c --ignore-missing SHA256SUMS` for a single model).
 #
+# NOTE: the deposited Zenodo tarballs (10.5281/zenodo.25136445) were not packed by this script but
+# in ../loris-zenodo/scripts/: data.tar.gz (data/<part>/) was laid out by organize_data_parts.sh and
+# then packed with tar, and the combined model_weights.tar.gz (4 models + LICENSES/, no
+# AlphaGenome-LORIS) by stage_model_weights.sh. This script writes the earlier layout (one tarball
+# per model, as listed above), which was not deposited.
+#
 # Usage:  bash scripts/release/pack_upload.sh          (OUT=... to change the output folder)
 # Log:    upload/logs/pack.<timestamp>.log
 #

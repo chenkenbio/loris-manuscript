@@ -10,7 +10,9 @@ in the other folders (`deletion_bias/`, `shuffle_test/metrics/`, `periodicity/`,
 
 ```bash
 bash scripts/release/collect_release.sh    # build + check data/ (log: data/logs/collect.<ts>.log)
-bash scripts/release/pack_upload.sh        # tarballs + SHA256SUMS -> ../loris-zenodo/upload/
+bash scripts/release/pack_upload.sh        # tarballs + SHA256SUMS -> ../loris-zenodo/upload/ (earlier
+                                           # per-model layout; the deposited tarballs were packed in
+                                           # ../loris-zenodo/scripts/, see pack_upload.sh header)
 ```
 
 `model_weights/` (`../loris-zenodo/model_weights`) is curated outside this build: `collect_weights.py`
@@ -43,4 +45,6 @@ panel -> file -> code table of the deposit.
 
 Helpers: `release_io.py` (source paths, text-exact TSV I/O, metrics), `fidelity_rows.py` (comparison
 rows of the non-benchmark steps). `pack_upload.sh` writes byte-reproducible tarballs (fixed mtime,
-owner and order; `gzip -n`); their sha256 go into the `loris-splicing` model registry.
+owner and order; `gzip -n`); the deposited `model_weights.tar.gz`
+(`../loris-zenodo/scripts/stage_model_weights.sh`, byte-reproducible the same way) has its sha256 in
+the `loris-splicing` registry (`TARBALL_SHA256`).
