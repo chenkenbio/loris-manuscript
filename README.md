@@ -49,6 +49,6 @@ results and is skipped without the local analysis repos and the GRCh37 genome HD
 
 ## Licence
 
-`LICENSE` (academic research use only, Copyright (c) 2026 The University of Chicago). Vendored
-third-party code and the terms of the base models the LORIS weights derive from:
-`THIRD_PARTY_NOTICES.md`.
+The LORIS analysis code is released under the [BSD 3-Clause License](LICENSE).
+See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the separate terms
+that apply to vendored code, model weights and data.

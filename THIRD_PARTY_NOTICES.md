@@ -1,8 +1,8 @@
 # Third-party notices
 
-The code in this repository is covered by `LICENSE` (Copyright (c) 2026 The University of
-Chicago; academic research use only), except for the third-party material listed here, which
-keeps its own licence.
+The LORIS analysis code is released under the [BSD 3-Clause License](LICENSE)
+(Copyright (c) 2026 The University of Chicago). The third-party materials listed
+below retain their own licences.
 
 ## Vendored code
 
